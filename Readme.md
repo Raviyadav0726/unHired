@@ -202,10 +202,7 @@ Protected endpoints require valid authentication.
 ## Project Team
 
 Developed by:
-
-- **Akshita Yadav**
 - **Ravikumar Yadav**
-- **Harsh Sankhe**
 
 ## Repository
 
