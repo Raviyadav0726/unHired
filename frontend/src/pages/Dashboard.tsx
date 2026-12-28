@@ -90,22 +90,22 @@ const staticSims = [
 
 const mentors = [
   {
-    name: "Vinit Singh",
+    name: "Akshita Yadav",
     role: "Jr. Full Stack Developer",
-    initials: "VS",
-    href: "https://axevin-ixyhk8vv8-axe-vin.vercel.app/",
+    initials: "AY",
+    href: undefined,
   },
   {
-    name: "Krishna Singh",
+    name: "Ravikumar Yadav",
     role: "Sr. Gen AI Eng",
-    initials: "KS",
-    href: "https://portfolio-blush-eight-sztwrl98rm.vercel.app/",
+    initials: "RY",
+    href: "https://www.linkedin.com/in/ravikumar-yadav-421b54399",
   },
   {
-    name: "Aditya Mishra",
+    name: "Harsh Sankhe",
     role: "Jr. Data Scientist",
-    initials: "AM",
-    href: "https://portfolio-nu-one-21.vercel.app/",
+    initials: "HS",
+    href: undefined,
   },
 ];
 
@@ -540,15 +540,16 @@ const Dashboard = ({ onNavigate }: DashboardProps) => {
                   </span>
 
                   <button
-                    onClick={() => {
-                      if (mentor.href) {
-                        window.open(mentor.href, "_blank");
-                      }
-                    }}
-                    className="label-mono border-border text-muted-foreground hover:text-primary rounded-lg border px-2.5 py-1"
-                  >
-                    Ask
-                  </button>
+                      onClick={() => {
+                        if (mentor.href) {
+                          window.open(mentor.href, "_blank", "noopener,noreferrer");
+                        }
+                      }}
+                      disabled={!mentor.href}
+                      className="label-mono border-border text-muted-foreground hover:text-primary rounded-lg border px-2.5 py-1 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      {mentor.href ? "Connect" : "Coming soon"}
+                    </button>
                 </li>
               ))}
             </ul>

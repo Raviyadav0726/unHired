@@ -227,7 +227,7 @@ export const ECertificate: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-black tracking-wider text-lg uppercase text-blue-600 dark:text-blue-400">
-                  Day 0
+                  UNHIRED
                 </h3>
                 <p className="text-[10px] text-slate-400 tracking-widest uppercase">Verified Simulation Credential</p>
               </div>
@@ -258,7 +258,7 @@ export const ECertificate: React.FC = () => {
               <span className="inline-block mx-1.5 px-3 py-1 rounded-lg bg-blue-50 dark:bg-[#1B1E36] border dark:border-blue-900/50 font-bold text-blue-600 dark:text-blue-400">
                 {activeDomain}
               </span> 
-              via Day 0, demonstrating professional proficiency and problem-solving excellence.
+              via UNHIRED, demonstrating professional proficiency and problem-solving excellence.
             </p>
           </div>
 
@@ -266,12 +266,12 @@ export const ECertificate: React.FC = () => {
           <div className="flex justify-between items-end border-t border-slate-100 dark:border-blue-900/30 pt-6 relative z-10">
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-2 rounded-xl text-xs font-bold">
               <ShieldCheck className="w-4 h-4" />
-              Day 0 Authenticated
+              UNHIRED Authenticated
             </div>
 
             <div className="text-center">
               <div className="font-serif italic text-lg text-slate-700 dark:text-slate-300 border-b border-slate-300 dark:border-slate-700 px-4 pb-1">
-                Day 0 Evaluator
+                UNHIRED Evaluator
               </div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1 block">
                 Authorized Signature

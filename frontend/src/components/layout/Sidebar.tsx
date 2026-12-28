@@ -2,9 +2,9 @@ import { NavLink} from "react-router-dom";
 import {
   LayoutDashboard,
   ListChecks,
-  Bot, 
-  UserCheck, 
-  FileText, 
+  Bot,
+  UserCheck,
+  FileText,
   Award,
   Settings,
   Zap,
@@ -24,11 +24,11 @@ const nav = [
   { label: "AI Review", icon: FileText, path: "/dashboard/ai-review" },
   { label: "E-Certificate", icon: Award, path: "/dashboard/e-certificate" },
   { label: "AI Interview", icon: Bot, path: "/dashboard/other",isPremium: true  },
-  { 
-    label: "Human Interview", 
-    icon: UserCheck, 
-    path: "/dashboard/other", 
-    isPremium: true 
+  {
+    label: "Human Interview",
+    icon: UserCheck,
+    path: "/dashboard/other",
+    isPremium: true
   },
 ];
 
@@ -66,7 +66,7 @@ const SidebarContent = ({ onNavigate }: SidebarContentProps) => {
         </span>
 
         <span className="font-display text-lg font-bold tracking-tight">
-          Day 0
+          UNHIRED
         </span>
       </NavLink>
 
@@ -94,15 +94,15 @@ const SidebarContent = ({ onNavigate }: SidebarContentProps) => {
 
             {/* Premium Indicator Sign */}
             {isPremium && (
-              <Crown 
-                className="ml-auto h-4 w-4 text-amber-400 fill-amber-400/20 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)] shrink-0" 
+              <Crown
+                className="ml-auto h-4 w-4 text-amber-400 fill-amber-400/20 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)] shrink-0"
               />
             )}
           </NavLink>
         ))}
       </nav>
 
-    
+
       <div className="mt-auto flex flex-col gap-1 pt-8">
         <div className="relative" ref={menuRef}>
           {/* FLOATING CARD */}
@@ -142,16 +142,16 @@ const SidebarContent = ({ onNavigate }: SidebarContentProps) => {
 
                 <div className="my-1 h-[1px] bg-border" />
 
-                <a 
-                  href="mailto:rajputvinitsingh2007@gmail.com?subject=Need%20Help%20with%20Dashboard" 
+                <a
+                  href="https://github.com/Raviyadav0726/unHired/issues"
                   className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground transition-colors text-left"
                 >
                   <HelpCircle className="h-4 w-4 text-muted-foreground" />
                   <span>Help & Support</span>
                 </a>
 
-                <button 
-                  onClick={() => window.open('https://axevin-ixyhk8vv8-axe-vin.vercel.app/', '_blank')} 
+                <button
+                  onClick={() => window.open('https://axevin-ixyhk8vv8-axe-vin.vercel.app/', '_blank')}
                   className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground transition-colors text-left"
                 >
                   <MessageSquarePlus className="h-4 w-4 text-muted-foreground" />

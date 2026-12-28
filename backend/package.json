@@ -1,9 +1,9 @@
 {
-  "name": "backend",
+  "name": "unhired-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "UNHIRED career simulation and skill development platform",
   "license": "ISC",
-  "author": "Vinit Singh",
+  "author": "Ravikumar Yadav",
   "type": "module",
   "main": "server.js",
   "scripts": {

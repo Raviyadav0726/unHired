@@ -317,7 +317,7 @@ html, body { background: var(--bg); color: var(--fg); font-family: var(--font-di
 @custom-variant dark (&:is(.dark *));
 
 /*
- * DAY 0 design system — dark + light.
+ * UNHIRED design system — dark + light.
  * Blue signal accent, near-black canvas, mono micro-labels.
  */
 
@@ -656,4 +656,98 @@ html, body { background: var(--bg); color: var(--fg); font-family: var(--font-di
 /* Jab html/body par 'dark' class hogi, tab yeh dark image lag jayegi */
 .dark .landing-hero-bg {
   background-image: url('/Dark-bg.png');
+}
+/* UNHIRED brand intro */
+.unhired-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #101014;
+  color: #fff;
+  pointer-events: none;
+  animation: unhired-intro-exit 2.45s ease forwards;
+}
+
+.unhired-intro-word {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-family: inherit;
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+
+.unhired-intro-un {
+  animation: unhired-un-disappear 2.1s ease forwards;
+}
+
+.unhired-intro-hired {
+  display: inline-block;
+  animation: unhired-hired-reveal 2.1s ease forwards;
+}
+
+.unhired-intro-slash {
+  position: absolute;
+  top: 48%;
+  left: -5%;
+  width: 112%;
+  height: 5px;
+  border-radius: 99px;
+  background: #ef4444;
+  transform: rotate(-18deg) scaleX(0);
+  transform-origin: left center;
+  box-shadow: 0 0 22px #ef444477;
+  animation: unhired-slash-cut 1.15s 0.45s ease forwards;
+}
+
+.unhired-intro-tagline {
+  margin-top: 1.2rem;
+  color: #a1a1aa;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  animation: unhired-tagline 2.1s ease forwards;
+}
+
+@keyframes unhired-slash-cut {
+  0% { transform: rotate(-18deg) scaleX(0); }
+  55% { transform: rotate(-18deg) scaleX(1); }
+  100% { transform: rotate(-18deg) scaleX(1); }
+}
+
+@keyframes unhired-un-disappear {
+  0%, 48% { opacity: 1; transform: translateX(0); }
+  75%, 100% { opacity: 0; transform: translateX(-18px); }
+}
+
+@keyframes unhired-hired-reveal {
+  0%, 45% { opacity: 0.25; transform: translateX(-12px); }
+  75%, 100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes unhired-tagline {
+  0%, 70% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes unhired-intro-exit {
+  0%, 78% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unhired-intro,
+  .unhired-intro-un,
+  .unhired-intro-hired,
+  .unhired-intro-slash,
+  .unhired-intro-tagline {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
 }

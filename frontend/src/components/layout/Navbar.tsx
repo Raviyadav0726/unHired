@@ -35,7 +35,7 @@ const Navbar = ({ onMenuClick, onNavigate }: NavbarProps) => {
 
   // Dummy notifications list (Replace with dynamic notifications from API/Context as needed)
   const notifications = [
-    { id: 1, title: "Welcome 2 Day 0", msg:"Continue Doing Work", read: false },
+    { id: 1, title: "Welcome to UNHIRED", msg:"Continue Doing Work", read: false },
     // { id: 2, title: "New Task Assigned", time: "1h ago", read: false },
     // { id: 3, title: "Welcome to JobSim!", time: "1d ago", read: true },
   ];

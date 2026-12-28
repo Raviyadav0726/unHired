@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { FaXTwitter, FaLinkedin, FaGithub } from 'react-icons/fa6';
+import { FaLinkedin, FaGithub } from 'react-icons/fa6';
 import { useEffect, useRef, useState } from "react";
 import simulationTask from "../assets/simulation-task.png"
 
@@ -77,17 +77,44 @@ const CARDS: CardData[] = [
 
 export default function LandingPage() {
   const { theme } = useTheme();
+  const [showUnhiredIntro, setShowUnhiredIntro] = useState(false);
+
+  useEffect(() => {
+    if (sessionStorage.getItem("unhired-intro-seen")) return;
+
+    setShowUnhiredIntro(true);
+    sessionStorage.setItem("unhired-intro-seen", "true");
+
+    const timer = window.setTimeout(() => {
+      setShowUnhiredIntro(false);
+    }, 2450);
+
+    return () => window.clearTimeout(timer);
+  }, []);
   // const navigate = useNavigate();
-  
+
   // Public folder ke paths direct string mein set kiye hain
   const currentBg = theme === "dark" ? "/Dark-bg.png" : "/Light-bg.png";
 
   return (
     <div className="m-h-screen bg-background text-foreground selection:bg-primary/15 overflow-x-hidden">
+      {showUnhiredIntro && (
+        <div
+          className="unhired-intro"
+          aria-hidden="true"
+        >
+          <div className="unhired-intro-word">
+            <span className="unhired-intro-un">UN</span>
+            <span className="unhired-intro-hired">HIRED</span>
+            <span className="unhired-intro-slash" />
+          </div>
+          <p className="unhired-intro-tagline">From Potential to Placement.</p>
+        </div>
+      )}
 
       <div className="relative w-full overflow-hidden">
         {/* Background Image */}
-        <img 
+        <img
           src={currentBg}
           alt="Isometric Background"
           className="absolute inset-0 w-full h-screen object-cover object-top pointer-events-none z-0 brightness-100 dark:brightness-150 contrast-105 transition-all duration-300"
@@ -98,7 +125,7 @@ export default function LandingPage() {
 
         <div className="relative z-10">
           <Navbar />
-          <HeroSection /> 
+          <HeroSection />
           <MovingCardBanner />
         </div>
       </div>
@@ -110,7 +137,7 @@ export default function LandingPage() {
       </main>
 
       <Footer/>
-      
+
       <div className="sr-only" aria-live="polite">
         {theme === "dark" ? "Dark mode enabled" : "Light mode enabled"}
       </div>
@@ -125,7 +152,7 @@ function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <div className="flex items-center gap-8">
           <a href="/" className="font-display text-xl font-bold tracking-tight uppercase">
-            Day 0
+            UNHIRED
           </a>
           <div className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground">
             <button onClick={()=>{navigate("/login")}} className="hover:text-foreground transition-colors">
@@ -141,7 +168,7 @@ function Navbar() {
         </div>
         <div className="flex items-center gap-4">
           <button onClick={()=>{navigate("/login")}} className="hidden sm:block text-sm font-medium px-4 py-2 hover:text-foreground transition-colors">
-            Login 
+            Login
           </button>
           <button onClick={()=>{navigate("/login")}}  className="text-sm font-medium bg-foreground text-background px-5 py-2 rounded-sm hover:bg-foreground/90 transition-colors shadow-sm">
             Start Training
@@ -225,7 +252,7 @@ export function MovingCardBanner() {
   }, [isHovered, TOTAL_ORIGINAL_CARDS]);
 
   return (
-    <div 
+    <div
       className="w-full max-w-7xl mx-auto px-6 py-[-3] relative"
       onMouseEnter={() => setIsHovered(true)}  /* Hover par pause */
       onMouseLeave={() => setIsHovered(false)} /* Mouse hatate hi resume */
@@ -312,18 +339,18 @@ function HeroSection() {
   const navigate = useNavigate();
 
   return (
-   <section 
-  id="simulation" 
+   <section
+  id="simulation"
   className="relative overflow-hidden py-12 min-h-[60vh] flex items-center justify-center"
 >
   {/* -mt-12 ya -mt-16 se content upar shift ho jayega */}
   <div className="relative z-10 mx-auto max-w-4xl px-6 flex flex-col items-center text-center -mt-10 md:mt-6">
-    
+
     {/* Heading */}
     <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-slate-900 dark:text-white leading-[0.95] mb-6 text-balance">
       Experience the <span className="text-primary italic">work</span> before the job.
     </h1>
-    
+
     {/* Paragraph */}
     <p className="text-lg text-slate-700 dark:text-slate-300 max-w-[48ch] mb-10 leading-relaxed text-pretty font-medium">
       Interactive career simulations that mirror real workplace pressures. Master the role, build your portfolio, and land the offer.
@@ -331,15 +358,15 @@ function HeroSection() {
 
     {/* Buttons */}
     <div className="flex flex-wrap justify-center gap-4">
-      <button 
-        onClick={() => { navigate("/login"); }} 
+      <button
+        onClick={() => { navigate("/login"); }}
         className="px-7 py-3.5 bg-primary text-primary-foreground font-semibold rounded-sm hover:-translate-y-0.5 transition-all shadow-lg shadow-primary/30"
       >
         Browse Simulations
       </button>
-      
-      <button 
-        onClick={() => { navigate("/login"); }} 
+
+      <button
+        onClick={() => { navigate("/login"); }}
         className="px-7 py-3.5 border border-slate-300 dark:border-white/20 bg-white/70 dark:bg-black/40 backdrop-blur-sm text-slate-900 dark:text-white font-semibold rounded-sm hover:bg-slate-100 dark:hover:bg-white/10 transition-all shadow-sm"
       >
         View Tasks
@@ -458,20 +485,20 @@ export function HowItWorksSection() {
             </h2>
             <div className="space-y-12 mt-12">
               {[
-                { 
-                  n: "01", 
-                  t: "Simulated Role Assignment", 
-                  d: "Receive structured briefs, ambiguous requirements, and sprint goals modeled on real workplace tickets." 
+                {
+                  n: "01",
+                  t: "Simulated Role Assignment",
+                  d: "Receive structured briefs, ambiguous requirements, and sprint goals modeled on real workplace tickets."
                 },
-                { 
-                  n: "02", 
-                  t: "Real-Time Environment Stress", 
-                  d: "Navigate shifting deadlines, unexpected Slack pings, and live edge-case bugs as you execute your tasks." 
+                {
+                  n: "02",
+                  t: "Real-Time Environment Stress",
+                  d: "Navigate shifting deadlines, unexpected Slack pings, and live edge-case bugs as you execute your tasks."
                 },
-                { 
-                  n: "03", 
-                  t: "Instant AI Readiness Diagnostic", 
-                  d: "Get instant, automated feedback scoring your code quality, architecture choices, and industry preparedness." 
+                {
+                  n: "03",
+                  t: "Instant AI Readiness Diagnostic",
+                  d: "Get instant, automated feedback scoring your code quality, architecture choices, and industry preparedness."
                 },
               ].map((s) => (
                 <div key={s.n} className="flex gap-6 group">
@@ -547,7 +574,6 @@ interface SocialLinkProps {
 
 function SocialLink({ 'aria-label': label, href = '#' }: SocialLinkProps) {
   const icons: Record<string, React.ComponentType<{ size?: number }>> = {
-    Twitter: FaXTwitter,
     LinkedIn: FaLinkedin,
     GitHub: FaGithub,
   };
@@ -582,25 +608,21 @@ export function Footer() {
         {/* Brand & Socials */}
         <div className="md:col-span-2">
           <span className="font-display text-2xl font-bold tracking-tight uppercase block mb-6">
-            Day 0
+            UNHIRED
           </span>
           <p className="text-muted-foreground text-sm max-w-sm mb-8 italic">
             "The shortest distance between ambition and reality is simulation."
           </p>
-          
+
           {/* Social Links with Your Handles */}
           <div className="flex gap-3">
-            <SocialLink 
-              aria-label="Twitter" 
-              href="https://x.com/VinitSi34094131" 
+            <SocialLink
+              aria-label="LinkedIn"
+              href="https://www.linkedin.com/in/ravikumar-yadav-421b54399"
             />
-            <SocialLink 
-              aria-label="LinkedIn" 
-              href="https://www.linkedin.com/in/vinitsi-2043-/" 
-            />
-            <SocialLink 
-              aria-label="GitHub" 
-              href="https://github.com/vinit-singh2007" 
+            <SocialLink
+              aria-label="GitHub"
+              href="https://github.com/Raviyadav0726"
             />
           </div>
         </div>
@@ -611,9 +633,9 @@ export function Footer() {
             Product
           </h5>
           <ul className="space-y-4 text-sm">
-            <li><a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">Curriculum</a></li>
-            <li><a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">Simulation Engine</a></li>
-            <li><a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">Mentorship</a></li>
+            <li><a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">Curriculum</a></li>
+            <li><a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">Simulation Engine</a></li>
+            <li><a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">Mentorship</a></li>
           </ul>
         </div>
 
@@ -623,20 +645,20 @@ export function Footer() {
             Company
           </h5>
           <ul className="space-y-4 text-sm">
-            <li><a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">Manifesto</a></li>
-            <li><a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">Careers</a></li>
-            <li><a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">Contact</a></li>
+            <li><a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">Manifesto</a></li>
+            <li><a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">Careers</a></li>
+            <li><a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">Contact</a></li>
           </ul>
         </div>
       </div>
 
       {/* Footer Bottom Bar */}
       <div className="relative mx-auto max-w-7xl px-6 mt-20 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} DAY 0, SYSTEMS INC. ALL RIGHTS RESERVED.</p>
+        <p>&copy; {new Date().getFullYear()} UNHIRED. ALL RIGHTS RESERVED. ALL RIGHTS RESERVED.</p>
         <div className="flex gap-8">
-          <a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">TERMS</a>
-          <a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">PRIVACY</a>
-          <a href="https://doc-hosting.flycricket.io/day-0/18bed8e9-77fd-4fca-8964-99b1fe5c5e2a/other" className="hover:text-primary transition-colors">COOKIE POLICY</a>
+          <a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">TERMS</a>
+          <a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">PRIVACY</a>
+          <a href="https://github.com/Raviyadav0726/unHired" className="hover:text-primary transition-colors">COOKIE POLICY</a>
         </div>
       </div>
     </footer>

@@ -33,7 +33,7 @@ const App = () => {
                   to="/"
                   className="font-display cursor-pointer text-lg font-bold"
                 >
-                  DAY 0
+                  UNHIRED
                 </Link>
 
                 <Link

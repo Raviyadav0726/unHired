@@ -368,7 +368,7 @@ const LoginPage = ({ setIsAuthenticated }: LoginProps) => {
 
         {/* Footer Toggle (Sign In / Sign Up) */}
         <div className="mt-6 text-center text-sm text-muted-foreground">
-          {isSignUp ? "Already have an account?" : "New to Day 0?"}{" "}
+          {isSignUp ? "Already have an account?" : "New to UNHIRED?"}{" "}
           <button
             type="button"
             onClick={handleToggleAuthMode}
